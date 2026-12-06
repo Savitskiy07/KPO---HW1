@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  color: #edf0f5;
+  background: #101216;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 860px; margin: auto; padding: 32px 20px; }
+header, .toolbar { display: flex; align-items: center; gap: 16px; }
+header { justify-content: space-between; margin-bottom: 24px; }
+h1 { margin: 0; font-size: 28px; }
+h2 { margin: 0 0 20px; font-size: 20px; }
+p { margin: 8px 0; }
+header p, footer, #file-help, #report-summary, .report-meta { color: #adb5c2; font-size: 14px; }
+a { color: #ffac68; text-underline-offset: 3px; }
+section { margin-bottom: 20px; padding: 24px; background: #181b21; border: 1px solid #343a46; border-radius: 6px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: block; font-size: 14px; }
+form label { margin-bottom: 16px; }
+input, select, button { font: inherit; border: 1px solid #535d6c; border-radius: 4px; padding: 9px 12px; }
+input, select { background: #101216; color: inherit; min-width: 0; }
+input { display: block; width: 100%; margin-top: 6px; }
+input::placeholder { color: #9da7b7; }
+input[type=file] { padding: 8px; font-size: 14px; }
+input::file-selector-button { padding: 6px 10px; margin-right: 12px; border: 0; border-radius: 3px; background: #303846; color: #edf0f5; cursor: pointer; }
+button { background: #ffac68; color: #27170b; border-color: #ffac68; cursor: pointer; }
+button:hover { background: #ffbd87; }
+button:disabled { opacity: .6; cursor: wait; }
+#submit-button { margin-top: 10px; }
+:focus-visible { outline: 2px solid #ffac68; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.toolbar { flex-wrap: wrap; }
+.toolbar select { flex: 1; }
+.notice { margin-top: 20px; padding: 14px; background: #202b3e; border-left: 3px solid #8db4ff; overflow-wrap: anywhere; }
+.notice.error { background: #34212a; border-color: #ff8e9b; }
+.notice p { font-size: 14px; }
+#report-summary { margin: 18px 0; }
+.report { border-top: 1px solid #343a46; padding: 14px 0; }
+.report summary { cursor: pointer; overflow-wrap: anywhere; }
+.report[open] summary { margin-bottom: 14px; }
+.status { display: inline-block; margin-left: 10px; font-size: 14px; }
+.passed { color: #8db4ff; }
+.failed { color: #ff8e9b; }
+.error, .storing, .analyzing { color: #ffac68; }
+.report-meta { overflow-wrap: anywhere; }
+.checks { padding-left: 22px; }
+.checks li { margin: 12px 0; }
+.checks p { color: #c1c8d3; font-size: 14px; margin: 4px 0; }
+footer { text-align: center; }
+@media (max-width: 560px) {
+  main { padding: 20px 12px; }
+  header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  section { padding: 18px; }
+  .fields { grid-template-columns: 1fr; gap: 0; }
+  .toolbar { gap: 10px; }
+}
