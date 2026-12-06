@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ВышBuild — проверка домашних работ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+  <script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>ВышBuild</h1><p>Проверка домашних работ</p></div>
+      <a href="/docs" target="_blank" rel="noopener">Документация API</a>
+    </header>
+
+    <section aria-labelledby="upload-title">
+      <h2 id="upload-title">Загрузить работу</h2>
+      <form id="upload-form">
+        <div class="fields">
+          <label>Студент<input id="student" name="student_id" placeholder="ivanov-231" required maxlength="100"></label>
+          <label>Задание<input id="assignment" name="assignment_id" value="ДЗ-3" required maxlength="100"></label>
+        </div>
+        <label>Файл<input id="file" name="file" type="file" accept=".zip,.cpp,.cc,.cxx" aria-describedby="file-help" required></label>
+        <p id="file-help">ZIP-проект с CMake или исходник C++ (.cpp, .cc, .cxx). До 10 МБ.</p>
+        <button id="submit-button" type="submit">Проверить</button>
+      </form>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden>
+        <strong id="notice-title"></strong><p id="notice-text"></p>
+        <button id="notice-retry" type="button" data-retry hidden>Повторить проверку</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="reports-title">
+      <h2 id="reports-title">Результаты</h2>
+      <div class="toolbar">
+        <label for="assignment-filter">Задание</label>
+        <select id="assignment-filter"><option value="">Нет сдач</option></select>
+        <button id="refresh-button" type="button">Обновить</button>
+      </div>
+      <p id="report-summary" role="status" aria-live="polite">Загрузка результатов…</p>
+      <div id="report-list"></div>
+    </section>
+  </main>
+</body>
+</html>
